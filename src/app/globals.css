@@ -1,0 +1,418 @@
+/* src/app/globals.css */
+:root {
+  --primary-color: #121212; /* أسود داكن جداً للخلفيات الأساسية */
+  --secondary-color: #1f1f1f; /* رمادي داكن للخلفيات الثانوية */
+  --card-bg-color: #2a2a2a; /* لون بطاقات المنتجات */
+  --accent-color: #D4A373; /* لون بني ذهبي فاتح (لون القهوة المميز) */
+  --text-color: #e0e0e0; /* لون النصوص الفاتح */
+  --error-color: #ff4d4d; /* لون الأخطاء / التنبيهات */
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  direction: rtl; /* دعم اللغة العربية */
+  font-family: 'Arial', sans-serif;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header Styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background-color: var(--primary-color);
+  border-bottom: 1px solid #444;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .nav-menu {
+    flex-grow: 1; 
+    text-align: center;
+}
+
+.header .nav-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center; /* **توسيط القائمة** */
+    gap: 2.5rem;
+}
+
+.header .nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.5rem 0.5rem;
+    transition: color 0.3s;
+}
+
+.header .nav-link:hover {
+    color: var(--accent-color);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.action-btn, .cart-icon {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.action-btn:hover, .cart-icon:hover {
+    color: var(--accent-color);
+}
+
+.count-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    /* لضمان أن تغطي الفيديو الخلفية بالكامل */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* طبقة داكنة فوق الفيديو */
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* CTA Button */
+.cta-button {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cta-button:hover {
+    background-color: #b88d5e;
+    transform: translateY(-2px);
+}
+
+.cta-button.secondary {
+    background-color: var(--card-bg-color);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+}
+
+.cta-button.secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+}
+
+/* Product Card */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: var(--card-bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: right;
+    padding: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card h3 {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    margin: 1rem 0.5rem 0.5rem;
+}
+
+.product-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+.product-image-wrapper img {
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.product-price {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 0.5rem 1rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-price .price-new {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.product-price .price-old {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 1rem;
+}
+
+.add-to-cart-btn {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #b88d5e;
+}
+
+/* Weight Selector */
+.weight-selector select {
+    background-color: var(--primary-color);
+    color: white;
+    border: 1px solid var(--accent-color);
+    padding: 0.5rem;
+    border-radius: 5px;
+    width: 100%;
+    margin-top: 5px;
+    text-align: right;
+    direction: rtl;
+}
+.weight-selector label {
+    color: white;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: var(--secondary-color);
+    padding: 2rem 5% 0;
+    border-top: 1px solid #333;
+    color: var(--text-color);
+    text-align: right;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-col {
+    flex: 1 1 200px;
+}
+
+.footer-col h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #444;
+    padding-bottom: 0.5rem;
+}
+
+.footer-col p, .footer-col li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.footer-col a {
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--accent-color);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+/* Login Form Styles */
+.auth-form-container {
+    background-color: var(--card-bg-color);
+    padding: 3rem;
+    border-radius: 10px;
+    max-width: 450px;
+    margin: 4rem auto;
+    text-align: center;
+}
+.auth-form-container input {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--secondary-color);
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    text-align: right;
+}
+.google-sign-in-btn {
+    background-color: #4285F4 !important;
+    color: white !important;
+    border: none !important;
+    padding: 1rem !important;
+    font-size: 1rem !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.google-sign-in-btn:hover {
+    background-color: #357ae8 !important;
+}
+
+/* Image Pulse Effect for Logo */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.logo img {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header {
+        flex-wrap: wrap;
+        padding: 0.75rem 5%;
+    }
+    .header .logo {
+        flex-basis: auto;
+    }
+    .header .nav-menu {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: 0.5rem;
+    }
+    .header .nav-menu ul {
+        justify-content: space-around;
+        gap: 1rem;
+    }
+    .header-actions {
+        flex-basis: auto;
+        justify-content: space-between;
+    }
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+}
